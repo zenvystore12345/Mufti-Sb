@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفتی صاحب - AI Islamic Scholar</title>
+    <!-- Google Fonts for Urdu and UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Settings Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Settings Drawer (Sliding Panel) -->
+        <aside class="settings-drawer" id="settings-drawer">
+            <div class="drawer-header">
+                <h2><i class="fa-solid fa-sliders"></i> ترتیبات (Settings)</h2>
+                <button class="close-btn" id="close-drawer"><i class="fa-solid fa-times"></i></button>
+            </div>
+            
+            <div class="drawer-content">
+                <div class="setting-group">
+                    <label><i class="fa-solid fa-language"></i> زبان (Language)</label>
+                    <select id="lang-select">
+                        <option value="ur">اردو (Urdu)</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label><i class="fa-solid fa-book-open"></i> مسلک (Fiqh School)</label>
+                    <select id="maslak-select">
+                        <option value="Hanafi">حنفی (Hanafi)</option>
+                        <option value="Shafii">شافعی (Shafi'i)</option>
+                        <option value="Maliki">مالکی (Maliki)</option>
+                        <option value="Hanbali">حنبلی (Hanbali)</option>
+                        <option value="General">عمومی (General / All)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label><i class="fa-solid fa-list-check"></i> مطلوبہ مآخذ (Sources)</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="source-quran" checked> قرآن مجید</label>
+                        <label><input type="checkbox" id="source-hadith" checked> احادیث مبارکہ</label>
+                        <label><input type="checkbox" id="source-ijma" checked> اجماع امت</label>
+                        <label><input type="checkbox" id="source-qiyas" checked> قیاس شرعی</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <button class="menu-btn" id="open-drawer" title="ترتیبات کھولیں">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="avatar">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div class="header-info">
+                    <h1 class="elegant-title">مفتی صاحب</h1>
+                    <p>قرآن، حدیث، اجماع اور قیاس کی روشنی میں شرعی رہنمائی</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-area" id="chat-area">
+            <!-- Welcome Message -->
+            <div class="message system-message slide-in">
+                <div class="message-content">
+                    <p>السلام علیکم ورحمۃ اللہ وبرکاتہ</p>
+                    <p>میں آپ کا ورچوئل "مفتی صاحب" ہوں۔ آپ مجھ سے اسلامی عقائد، عبادات، معاملات اور دیگر شرعی مسائل کے بارے میں سوالات پوچھ سکتے ہیں۔ اوپر مینو (☰) سے آپ اپنی پسندیدہ زبان، مسلک اور مطلوبہ مآخذ کا انتخاب بھی کر سکتے ہیں۔</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <form id="chat-form" class="chat-form">
+                <button type="submit" id="send-btn" aria-label="Send Message" disabled>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+                <textarea 
+                    id="user-input" 
+                    placeholder="اپنا سوال یہاں لکھیں..." 
+                    rows="1"
+                    dir="auto"
+                ></textarea>
+            </form>
+            <div class="footer-note">
+                <p>یہ ایک AI ماڈل ہے۔ اہم فقہی مسائل کے لیے براہِ کرم مستند دارالافتاء سے رجوع کریں۔</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
